@@ -2,4 +2,10 @@ import { AstroAuth } from '../../server'
 
 export const prerender = false
 
-export const { GET, POST } = AstroAuth()
+export async function GET(context) {
+    return await AstroAuth().GET(context)
+}
+
+export async function POST(context) {
+    return await AstroAuth().POST(context)
+}

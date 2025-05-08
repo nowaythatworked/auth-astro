@@ -1,6 +1,5 @@
 import type { AstroIntegration } from 'astro'
 import { type AstroAuthConfig, virtualConfigModule } from './config'
-import { dirname, join } from 'node:path'
 
 export default (config: AstroAuthConfig = {}): AstroIntegration => ({
 	name: 'astro-auth',
@@ -22,8 +21,8 @@ export default (config: AstroAuthConfig = {}): AstroIntegration => ({
 			config.prefix ??= '/api/auth'
 
 			if (config.injectEndpoints !== false) {
-				const currentDir = dirname(import.meta.url.replace('file://', ''))
-				const entrypoint = join(`${currentDir}/api/[...auth].ts`)
+				const entrypoint = new URL('./api/[...auth].ts', import.meta.url)
+
 				injectRoute({
 					pattern: `${config.prefix}/[...auth]`,
 					entrypoint,

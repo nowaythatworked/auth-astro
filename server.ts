@@ -120,5 +120,5 @@ export async function getSession(req: Request, options = authConfig): Promise<Se
 
 	if (!data || !Object.keys(data).length) return null
 	if (status === 200) return data
-	throw new Error(data.message)
+	throw new Error(data.message || `Authentication failed with status ${status}: ${JSON.stringify(data)}`)
 }

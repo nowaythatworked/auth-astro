@@ -9,6 +9,10 @@
 	},
 	"license": "MIT",
 	"repository": "https://github.com/nowaythatworked/auth-astro.git",
+	"homepage": "https://github.com/nowaythatworked/auth-astro",
+	"bugs": {
+		"url": "https://github.com/nowaythatworked/auth-astro/issues"
+	},
 	"author": "nowaythatworked <jan.czekala99@web.de>",
 	"contributors": [
 		"Otterlord <otterlord.dev@gmail.com>",
